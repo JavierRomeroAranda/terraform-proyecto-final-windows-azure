@@ -1,0 +1,35 @@
+resource_group_name = "rg-final-windows-jr"
+location            = "Norway East"
+environment         = "Lab"
+owner               = "Javier Romero"
+course              = "Terraform"
+
+vnet_name          = "vnet-final-windows-jr"
+vnet_address_space = ["10.0.0.0/16"]
+
+subnet_name   = "subnet-windows"
+subnet_prefix = ["10.0.1.0/24"]
+
+vm_names = {
+  VM-JUMP = {
+    private_ip = "10.0.1.10"
+    public_ip  = true
+  }
+
+  VM-APP-01 = {
+    private_ip = "10.0.1.11"
+    public_ip  = false
+  }
+
+  VM-APP-02 = {
+    private_ip = "10.0.1.12"
+    public_ip  = false
+  }
+}
+
+vm_size = "Standard_B1s"
+
+admin_username = "azureadmin"
+admin_password = "CAMBIAR_ESTA_PASSWORD"
+
+allowed_rdp_source_ip = "79.116.174.4/32"
